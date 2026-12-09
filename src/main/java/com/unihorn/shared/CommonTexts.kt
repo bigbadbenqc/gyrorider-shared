@@ -26,5 +26,8 @@ object CommonTexts {
         "Export impossible." to "Export failed.",
         "Réglages importés." to "Settings imported.",
         "Fichier de réglages invalide." to "Invalid settings file.",
+        "Infos" to "About",
+        "Ajouter une image" to "Add a picture",
+        "Introduction au démarrage" to "Startup intro",
     )
 }
