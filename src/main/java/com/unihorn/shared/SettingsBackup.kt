@@ -13,7 +13,7 @@ object SettingsBackup {
     private const val FORMAT = "gyrorider-settings-v1"
 
     /** Renvoie le contenu JSON des fichiers de préférences demandés. */
-    fun export(context: Context, names: List<String>): String {
+    fun exportJson(context: Context, names: List<String>): String {
         val root = JSONObject()
         root.put("format", FORMAT)
         names.forEach { name ->
@@ -33,7 +33,7 @@ object SettingsBackup {
      * Restaure les réglages. Lève une exception si le fichier n'est pas une sauvegarde GyroRider.
      * Renvoie le nombre de réglages restaurés.
      */
-    fun import(context: Context, json: String, names: List<String>): Int {
+    fun importJson(context: Context, json: String, names: List<String>): Int {
         val root = JSONObject(json)
         require(root.optString("format") == FORMAT) { "Fichier de réglages inconnu" }
         var count = 0
