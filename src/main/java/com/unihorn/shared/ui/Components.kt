@@ -80,13 +80,18 @@ fun ChoiceChip(label: String, selected: Boolean, p: Palette, modifier: Modifier,
 
 
 @Composable
-fun Bubble(p: Palette, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+fun Bubble(
+    p: Palette,
+    alpha: Float? = null,
+    onClick: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(16.dp),
-        color = p.surface,
+        color = if (alpha == null) p.surface else p.surface.copy(alpha = alpha),
         border = BorderStroke(1.dp, p.line)
     ) {
         Column(

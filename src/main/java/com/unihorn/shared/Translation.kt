@@ -1,10 +1,9 @@
 package com.unihorn.shared
 
 /**
- * Traduction FR / EN : la clé est le texte français, la valeur est la traduction anglaise.
- * Chaque app garde sa propre table ; ce module fournit seulement le mécanisme.
+ * Traduction FR / EN : la table de l'app d'abord, puis les textes communs, sinon le français.
  */
 object Translation {
     fun tr(fr: String, english: Map<String, String>, enabled: Boolean): String =
-        if (!enabled) fr else english[fr] ?: fr
+        if (!enabled) fr else english[fr] ?: CommonTexts.en[fr] ?: fr
 }
